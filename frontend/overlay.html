@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Meme Tracker — OBS Overlay</title>
+    <style>
+        body {
+            background-color: rgba(0, 0, 0, 0);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #meme-container {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            opacity: 0;
+            transition: opacity 0.35s ease-in-out;
+            pointer-events: none;
+        }
+
+        .meme-img {
+            max-width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            border: 4px solid #1e293b;
+        }
+
+        .emoji-txt {
+            font-size: 200px;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+            margin: 0;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+    <div id="meme-container"></div>
+
+    <script type="module">
+        import { connectTracker, renderMeme } from "./script.js";
+
+        const container = document.getElementById("meme-container");
+        const memeState = { currentId: null };
+
+        connectTracker({
+            onData(data) {
+                renderMeme(container, data.active_meme || null, memeState, { useOpacity: true });
+            },
+        });
+    </script>
+</body>
+</html>

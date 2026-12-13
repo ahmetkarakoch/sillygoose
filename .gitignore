@@ -1,0 +1,15 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# macOS clutter & build artifacts
+.DS_Store
+*.log
+build/
+dist/
+
+# Optional: keep user-uploaded memes out if stored locally
+user-memes/
